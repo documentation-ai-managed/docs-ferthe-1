@@ -1,0 +1,123 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to FerThe.
+---
+
+## Recent Updates
+
+FerThe releases updates regularly to enhance your documentation experience. You receive new features, performance improvements, and bug fixes with each version. Check this page frequently or subscribe to notifications to stay current.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added real-time collaboration, allowing multiple users to edit documents simultaneously.
+- Introduced AI-powered content suggestions to help you draft sections faster.
+- New `<Video>` component support for embedding tutorials directly in your docs.
+
+## Improvements
+
+- Optimized rendering performance for pages with many components, reducing load times by `>30%`.
+- Enhanced search functionality with fuzzy matching for better result accuracy.
+
+## Bug Fixes
+
+- Fixed parsing errors in nested code blocks using 4 backticks.
+- Resolved issues with special character escaping in prose, ensuring `{API_KEY}` displays correctly.
+- Corrected heading hierarchy enforcement to prevent H1 usage in body content.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Integrated `<Update>` component for changelog entries with tag support.
+- Added `<ParamField>` and `<ResponseField>` for API documentation pages.
+
+## Improvements
+
+- Better mobile responsiveness for `<Columns>` and `<Tabs>` components.
+- Streamlined YAML frontmatter validation with no-blank-line enforcement.
+
+## Breaking Changes
+
+- Updated Mermaid syntax to code blocks only; removed non-existent `<Mermaid>` component.
+
+<CodeGroup tabs="Before,After">
+````jsx
+// Before (broken)
+<Mermaid>graph TD; A-->B</Mermaid>
+````
+
+````markdown
+// After (correct)
+```mermaid
+graph TD
+    A[Start] --> B[End]
+```
+````
+</CodeGroup>
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core MDX documentation engine with 15+ components like `<Steps>`, `<Callout>`, and `<Card>`.
+- Full support for JSX escaping rules to prevent parsing errors.
+- Icon library integration with Lucide icons such as `zap` and `rocket`.
+
+## Initial Setup
+
+This marks the stable release of FerThe. Migrate your existing docs by following the quickstart guide.
+
+</Update>
+
+## Upcoming Roadmap
+
+FerThe continues to evolve based on your feedback. Here are highlights coming soon.
+
+<Columns cols={3}>
+  <Card title="Advanced Integrations" icon="plug" href="/configuration">
+    Connect with GitHub, Slack, and Notion for seamless workflows.
+  </Card>
+  <Card title="Custom Themes" icon="palette" href="/guides/themes">
+    Full brand color support, starting with your #3B82F6 blue.
+  </Card>
+  <Card title="Analytics Dashboard" icon="bar-chart-3" href="/concepts/analytics">
+    Track doc views and engagement metrics.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Subscribe to the FerThe newsletter or watch the GitHub repo to get notified of new releases. You can upgrade via `npm update ferthe`.
+</Callout>
+
+## How to Upgrade
+
+Follow these steps to update FerThe to the latest version.
+
+<Steps>
+  <Step title="Backup Your Docs" icon="database">
+    Export your documentation space to avoid data loss.
+  </Step>
+  <Step title="Run Update" icon="download">
+    
+````bash
+npm install ferthe@latest
+````
+
+  </Step>
+  <Step title="Verify Changes" icon="check-circle">
+    Review the changelog above and test your pages for parsing errors.
+  </Step>
+  <Step title="Deploy" icon="rocket">
+    Push updates to your hosting provider.
+  </Step>
+</Steps>
+
+<Expandable title="Detailed Migration Guide" default-open="false">
+  For v1.1.0 breaking changes, update all Mermaid diagrams to use fenced code blocks. Refer to the example in v1.1.0 notes.
+</Expandable>

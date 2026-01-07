@@ -1,0 +1,144 @@
+---
+title: Key Concepts in FerThe
+description: Understand the foundational elements of FerThe's documentation management system.
+---
+
+## Overview
+
+FerThe organizes your project documentation into structured spaces. You create a central hub called a documentation space to manage all content. This space holds projects, each containing docs, guides, and resources. Key concepts include space architecture, organization strategies, permissions, and version control integration.
+
+<Callout kind="info">
+  Master these concepts to build scalable documentation workflows.
+</Callout>
+
+## Documentation Space Architecture
+
+FerThe uses a hierarchical structure: spaces contain projects, projects contain docs. Each doc supports MDX with components for rich content.
+
+```mermaid
+graph TD
+    A[Documentation Space] --> B[Project 1]
+    A --> C[Project 2]
+    B --> D[Docs]
+    B --> E[Guides]
+    C --> F[API Reference]
+    C --> G[Changelogs]
+```
+
+This setup lets you scale from single projects to enterprise teams.
+
+<Columns cols={2}>
+  <Card title="Spaces" icon="layers" href="#spaces">
+    Top-level containers for multiple projects.
+  </Card>
+  <Card title="Projects" icon="folder" href="#projects">
+    Group related documentation.
+  </Card>
+</Columns>
+
+## Project Organization Strategies
+
+Choose strategies based on your team's needs. Use Tabs below for common approaches.
+
+<Tabs>
+  <Tab title="By Feature" icon="grid">
+    Organize docs by product features like authentication and billing.
+    
+    Example structure:
+    
+    ```
+    /features/
+      authentication.mdx
+      billing.mdx
+      analytics.mdx
+    ```
+    
+    Ideal for product-led teams.
+  </Tab>
+  
+  <Tab title="By Team" icon="users">
+    Align docs with engineering, sales, and support teams.
+    
+    ```
+    /teams/
+      engineering/
+        api-reference.mdx
+      sales/
+        onboarding.mdx
+    ```
+    
+    Promotes ownership.
+  </Tab>
+  
+  <Tab title="By Version" icon="git-branch">
+    Maintain docs per software release.
+    
+    ```
+    /v1/
+      quickstart.mdx
+    /v2/
+      quickstart.mdx
+    ```
+    
+    Supports long-term maintenance.
+  </Tab>
+</Tabs>
+
+## Access Permissions and Roles
+
+FerThe defines four roles to control access. Assign roles at space or project level.
+
+| Role       | Read | Write | Admin | Invite |
+|------------|------|-------|-------|--------|
+| Viewer     | ✅   | ❌    | ❌    | ❌     |
+| Editor     | ✅   | ✅    | ❌    | ❌     |
+| Admin      | ✅   | ✅    | ✅    | ✅     |
+| Owner      | ✅   | ✅    | ✅    | ✅     |
+
+<Callout kind="tip">
+  Start with Viewer for external collaborators. Promote to Editor for contributors.
+</Callout>
+
+<Expandable title="Advanced Role Scenarios" default-open="false">
+  Use Owners for billing access. Admins handle invites without ownership transfer.
+</Expandable>
+
+## Integration with Version Control Systems
+
+Connect FerThe to GitHub or GitLab for seamless sync. Follow these steps to integrate.
+
+<Steps>
+  <Step title="Connect Repository" icon="git-branch">
+    In your project settings, add your repo URL like `https://github.com/your-org/ferthe-docs`.
+  </Step>
+  
+  <Step title="Configure Webhook" icon="link">
+    Set webhook to `https://api.example.com/webhooks/ferthe`.
+  </Step>
+  
+  <Step title="Sync Changes" icon="refresh-cw">
+    Push MDX files to trigger auto-publishes.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="GitHub, GitLab">
+  ````bash
+  # GitHub webhook payload example
+  curl -X POST https://api.example.com/webhooks/ferthe \
+    -H "Content-Type: application/json" \
+    -d '{
+      "ref": "main",
+      "repository": {"full_name": "your-org/ferthe-docs"}
+    }'
+  ````
+  
+  ````bash
+  # GitLab CI example
+  gitlab-ci.yml:
+  deploy:
+    script:
+      - curl -X POST $FERTHE_WEBHOOK_URL
+  ````
+</CodeGroup>
+
+These integrations keep your live docs in sync with code changes. Explore [quickstart](/quickstart) for hands-on setup.

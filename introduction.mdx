@@ -1,0 +1,112 @@
+---
+title: Introduction to FerThe
+description: Discover FerThe, your default documentation space for organizing and managing project documentation with ease.
+---
+
+## Overview
+
+FerThe provides a centralized hub where you organize, manage, and collaborate on project documentation. Create custom spaces for your teams, embed live previews, and integrate with your favorite tools. With intuitive search and version control, you maintain up-to-date docs without the hassle.
+
+FerThe simplifies documentation workflows for developers, product managers, and support teams. Access everything from API references to user guides in one place.
+
+## Key Benefits
+
+FerThe delivers powerful features tailored for project teams.
+
+<Columns cols={3}>
+  <Card title="Centralized Organization" icon="book-open" href="#organization">
+    Group docs into spaces by project or team. Search across all content instantly.
+  </Card>
+  <Card title="Real-Time Collaboration" icon="users" href="#collaboration">
+    Edit together with live previews and comments. Track changes effortlessly.
+  </Card>
+  <Card title="Custom Integrations" icon="settings" href="#integrations">
+    Embed from GitHub, Figma, or your CMS. Automate updates via webhooks.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Start small: Create your first space in under 2 minutes.
+</Callout>
+
+## Quick Start
+
+Get up and running with FerThe in moments.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit `https://dashboard.example.com` and create your free account.
+  </Step>
+  <Step title="Create a Space" icon="plus">
+    Click **New Space** and name it for your project, like "API Docs".
+  </Step>
+  <Step title="Add Documentation" icon="file-text">
+    Upload Markdown files or connect your Git repo for auto-sync.
+  </Step>
+  <Step title="Invite Team" icon="mail">
+    Share the space link or add members via email.
+  </Step>
+</Steps>
+
+## Brand Guidelines
+
+Follow FerThe branding for consistency across your docs.
+
+Use the primary brand color `{ #3B82F6 }` for accents and buttons.
+
+<CodeGroup tabs="CSS,SCSS">
+  ```css
+  :root {
+    --ferthe-primary: #3B82F6;
+    --ferthe-primary-hover: #2563EB;
+  }
+
+  .button-primary {
+    background-color: var(--ferthe-primary);
+    color: white;
+  }
+  ```
+  ```scss
+  $ferthe-primary: #3B82F6;
+  $ferthe-primary-hover: #2563EB;
+
+  .button-primary {
+    background-color: $ferthe-primary;
+    &:hover {
+      background-color: $ferthe-primary-hover;
+    }
+  }
+  ```
+</CodeGroup>
+
+<Expandable title="Full Color Palette" default-open="false">
+  - Primary: `{ #3B82F6 }`
+  - Secondary: `{ #1E40AF }`
+  - Success: `{ #10B981 }`
+  - Danger: `{ #EF4444 }`
+
+  Apply these in your custom themes via the dashboard.
+</Expandable>
+
+## Quick Navigation
+
+Jump to essential sections.
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="zap" href="/quickstart">
+    Build your first documentation space step-by-step.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your spaces with API keys and SSO.
+  </Card>
+  <Card title="Guides" icon="book-open" href="/guides">
+    Advanced topics and best practices.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Stay updated with the latest releases.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Need help? Explore the [full documentation](/introduction) or contact support.
+</Callout>

@@ -1,0 +1,139 @@
+---
+title: Getting Started with FerThe
+description: Set up your FerThe account and create your first documentation space in minutes.
+---
+
+## Prerequisites
+
+<Callout kind="info">
+
+Before starting, ensure you have:
+
+- A modern web browser (Chrome, Firefox, or Safari)
+- An email address for account verification
+- Optional: Node.js `{>=18}` for CLI tools
+
+</Callout>
+
+FerThe makes it easy to organize your project documentation. Follow these steps to get up and running in under 5 minutes.
+
+## Step 1: Create Your Account
+
+Begin by signing up for a free FerThe account.
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="monitor">
+    Navigate to `https://dashboard.example.com` and click **Sign Up**.
+  </Step>
+  <Step title="Enter Details" icon="user">
+    Provide your email, create a password, and complete the CAPTCHA.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for a verification link from FerThe and click it to activate your account.
+  </Step>
+</Steps>
+
+## Step 2: Create a Documentation Space
+
+Once logged in, create your first space to manage docs.
+
+<Steps>
+  <Step title="New Space" icon="plus">
+    Click **New Space** in the top-right corner.
+  </Step>
+  <Step title="Configure Space" icon="settings">
+    Enter a name like `My Project Docs`, select visibility (`public` or `private`), and choose a slug (e.g., `my-project`).
+  </Step>
+  <Step title="Save and Enter" icon="check-circle">
+    Click **Create**. You'll land in your new space dashboard.
+  </Step>
+</Steps>
+
+## Step 3: Upload Initial Project Files
+
+Add your project files using your preferred method.
+
+<Tabs>
+  <Tab title="Drag & Drop" icon="upload">
+    Open the **Files** tab in your space. Drag Markdown (`.mdx`), images, or code files directly into the upload zone. FerThe auto-processes and organizes them.
+  </Tab>
+  <Tab title="CLI" icon="terminal">
+    Install the FerThe CLI:
+
+    <CodeGroup tabs="npm,yarn">
+    ````bash
+    npm install -g ferthe-cli
+    ````
+    ````bash
+    yarn global add ferthe-cli
+    ````
+    </CodeGroup>
+
+    Authenticate and upload:
+
+    ````bash
+    ferthe login --api-key YOUR_API_KEY
+    ferthe space upload my-project ./docs/ --recursive
+    ````
+  </Tab>
+  <Tab title="API" icon="api">
+    Use the FerThe API to upload programmatically.
+
+    <Request tabs="JavaScript,cURL" show-lines="true">
+    ````javascript
+    const response = await fetch('https://api.example.com/v1/spaces/my-project/files', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer YOUR_API_KEY',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        path: 'README.mdx',
+        content: '# My Project\nWelcome to FerThe!'
+      })
+    });
+    ````
+    ````bash
+    curl -X POST https://api.example.com/v1/spaces/my-project/files \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{"path":"README.mdx","content":"# My Project\nWelcome!"}'
+    ````
+    </Request>
+  </Tab>
+</Tabs>
+
+## Basic Interface Tour
+
+Explore the main sections of your FerThe space.
+
+<Columns cols={3}>
+  <Card title="Editor" icon="edit-3">
+    Write and preview MDX docs with live rendering.
+  </Card>
+  <Card title="Files" icon="file-text">
+    Manage uploads, versions, and search across your docs.
+  </Card>
+  <Card title="Publish" icon="globe">
+    Deploy your space to a custom URL instantly.
+  </Card>
+</Columns>
+
+## Next Steps
+
+<Callout kind="tip">
+
+Your space is ready! Customize themes, add collaborators, or integrate with GitHub.
+
+Explore these resources:
+
+</Callout>
+
+<Columns cols={2}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your space with API keys and OAuth.
+  </Card>
+  <Card title="Advanced Configuration" icon="settings" href="/configuration">
+    Customize layouts and branding.
+  </Card>
+</Columns>

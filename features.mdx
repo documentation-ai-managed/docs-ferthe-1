@@ -1,0 +1,110 @@
+---
+title: Core Features of FerThe
+description: Explore the main capabilities of FerThe for efficient documentation management and collaboration.
+---
+
+## Overview
+
+FerThe provides powerful tools to streamline your documentation workflow. You can organize content into intuitive folder structures, track changes with built-in version control, collaborate seamlessly with your team, and leverage advanced search plus export options. These features ensure your docs stay current and accessible.
+
+<Callout kind="info">
+  Start by creating your first folder to experience these capabilities hands-on.
+</Callout>
+
+## Key Features
+
+<Columns cols={2}>
+  <Card title="Folder Organization" icon="folder" href="#organizing-documents">
+    Structure your docs hierarchically for easy navigation.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes and revert to previous versions effortlessly.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#collaboration-tools">
+    Invite teammates and work together in real time.
+  </Card>
+  <Card title="Search & Export" icon="search" href="#search-export">
+    Find content quickly and export in multiple formats.
+  </Card>
+</Columns>
+
+## Organizing Documents into Folders
+
+Create and manage folders to keep your documentation tidy. Folders support unlimited nesting, making it simple to mirror your project's structure.
+
+<Steps>
+  <Step title="Create a Folder" icon="plus">
+    Navigate to your workspace root and click the `New Folder` button. Enter a name like `API Reference`.
+  </Step>
+  <Step title="Nest Folders" icon="folder-plus">
+    Drag and drop docs or subfolders into the parent folder.
+  </Step>
+  <Step title="Rename or Delete" icon="settings">
+    Right-click any folder for quick actions.
+  </Step>
+</Steps>
+
+```javascript
+// Example API call to create a folder
+const response = await fetch('https://api.example.com/v1/folders', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+  body: JSON.stringify({
+    name: 'User Guides',
+    parentId: 'folder-123'
+  })
+});
+```
+
+## Version Control for Docs
+
+FerThe tracks every edit automatically, like Git but integrated into your editor. You review diffs, compare versions, and restore as needed.
+
+<CodeGroup tabs="Web,CLI">
+  ```javascript
+  // Fetch version history via API
+  const history = await fetch('https://api.example.com/v1/docs/doc-456/history');
+  const versions = await history.json();
+  ```
+  ```bash
+  # CLI command to revert
+  ferthe docs revert doc-456 --version v1.2.3
+  ```
+</CodeGroup>
+
+<Callout kind="tip">
+  Enable branch previews to test changes before merging.
+</Callout>
+
+## Collaboration Tools for Teams
+
+Invite members with role-based permissions: viewer, editor, or admin. Use comments, @mentions, and real-time cursors for smooth teamwork.
+
+<Tabs>
+  <Tab title="Real-time Editing" icon="edit-3">
+    Multiple users edit simultaneously with live updates.
+  </Tab>
+  <Tab title="Review Workflow" icon="eye">
+    Assign reviewers and track approvals.
+  </Tab>
+</Tabs>
+
+## Search and Export Functionalities
+
+Search across all docs with full-text indexing. Export to PDF, Markdown, or HTML for sharing.
+
+```mermaid
+graph TD
+    A[Enter Query] --> B[Search Index]
+    B --> C[Results]
+    C --> D[Export Options]
+    D --> E[PDF/MD/HTML]
+```
+
+<Expandable title="Advanced Search Filters" default-open="false">
+
+Filter by folder, date range, or author. Example query: `auth:team-lead status:published`.
+
+</Expandable>
+
+For more, check [Quickstart](/quickstart).
